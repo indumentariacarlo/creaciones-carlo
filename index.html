@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creaciones Carlo - Kids Fashion | Catálogo Oficial</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta limpia y profesional (Estilo E-commerce) */
+            --bg-body: #f4f6f9;          /* Gris neutro muy claro, no brillante */
+            --header-bg: #1e1333;        /* Morado oscuro/elegante */
+            --card-bg: #ffffff;          /* Tarjetas blancas limpias estilo ML */
+            --text-dark: #1e293b;        /* Texto principal sobrio */
+            --text-muted: #64748b;      /* Texto secundario */
+            --accent-purple: #5b21b6;    /* Violeta sobrio de marca */
+            --accent-blue: #2563eb;      /* Azul estilo tienda */
+            --accent-amber: #d97706;     /* Dorado / Amarillo sobrio */
+            --whatsapp-green: #25d366;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BARRA SUPERIOR SOBRIA */
+        .top-bar {
+            background-color: #120a21;
+            color: #cbd5e1;
+            font-size: 13px;
+            padding: 8px 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* HEADER & BANNER */
+        header {
+            background: linear-gradient(180deg, var(--header-bg) 0%, #291847 100%);
+            color: #ffffff;
+            padding: 25px 15px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .taller-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-amber);
+            box-shadow: 0 0 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .brand-info h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-info p {
+            font-size: 14px;
+            color: #c7d2fe;
+            margin-top: 2px;
+        }
+
+        .badge-fabricante {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fef08a;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* REDES SOCIALES HEADER */
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 17px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .social-btn:hover {
+            background: #ffffff;
+            color: var(--header-bg);
+            transform: translateY(-2px);
+        }
+
+        /* VISTAS / PÁGINAS (CATÁLOGO vs DETALLE) */
+        .view-section {
+            display: none;
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* CATÁLOGO PRINCIPAL */
+        .catalog-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        /* TARJETA ESTILO MERCADO LIBRE / NIKE */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 240px;
+            background: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-purple);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card-btn {
+            background-color: #f8fafc;
+            color: var(--accent-purple);
+            border: 1px solid var(--border-color);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .card:hover .card-btn {
+            background-color: var(--accent-purple);
+            color: #ffffff;
+            border-color: var(--accent-purple);
+        }
+
+        /* VISTA DETALLE DEL PRODUCTO (NUEVA PESTAÑA EMULADA) */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 9px 16px;
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--border-color);
+        }
+
+        .product-detail-layout {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (min-width: 768px) {
+            .product-detail-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* GALERÍA DETALLE */
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-image-box {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+        }
+
+        .main-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnails-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .thumb-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: #f1f5f9;
+            transition: all 0.2s ease;
+            opacity: 0.7;
+        }
+
+        .thumb-img.active, .thumb-img:hover {
+            border-color: var(--accent-purple);
+            opacity: 1;
+        }
+
+        /* INFORMACIÓN DETALLE */
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .detail-category {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .detail-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .detail-description {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            white-space: pre-line;
+        }
+
+        .action-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-whatsapp-detail {
+            background-color: var(--whatsapp-green);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-whatsapp-detail:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        /* SECCIÓN PAGOS Y FOOTER */
+        .payment-box {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .payment-box h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .badges-list {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 40px;
+        }
+
+        /* BOTÓN FLOTANTE WHATSAPP */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* ADAPTATIVIDAD PARA MÓVILES */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-left, .header-right {
+                justify-content: center;
+            }
+            .logo-box {
+                flex-direction: column;
+            }
+            .main-image-box {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR INFORMATIVA -->
+    <div class="top-bar">
+        ✨ Venta Directa de Fábrica | Envíos a todo el país y retiro en local
+    </div>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header>
+        <div class="header-container">
+            <!-- FOTO TALLER IZQUIERDA -->
+            <div class="header-left">
+                <img src="img/taller1.jpg" alt="Taller Creaciones Carlo" class="taller-img" onerror="this.src='https://placehold.co/150x150/291847/ffffff?text=Taller+1'">
+            </div>
+
+            <!-- LOGO Y TITULO DE LA MARCA -->
+            <div class="logo-box">
+                <img src="img/logo.jpg" alt="Logo Creaciones Carlo" class="logo-img" onerror="this.src='https://placehold.co/150x150/5b21b6/ffffff?text=Carlo+Logo'">
+                <div class="brand-info">
+                    <h1>CREACIONES CARLO</h1>
+                    <p>Kids Fashion - Indumentaria Infantil</p>
+                    <span class="badge-fabricante"><i class="fas fa-industry"></i> Fabricantes Directos</span>
+                </div>
+            </div>
+
+            <!-- FOTO TALLER DERECHA Y REDES SOCIALES -->
+            <div class="header-right">
+                <img src="img/taller2.jpg" alt="Taller Corte" class="taller-img" onerror="this.src='https://placehold.co/150x150/291847/ffffff?text=Taller+2'">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/creaciones_carlo/" target="_blank" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/carlokids.facion" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@fabricante26carlo" target="_blank" class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- VISTA 1: CATÁLOGOS DE PRODUCTOS (GRID PRINCIPAL) -->
+    <main id="catalogView" class="view-section active">
+        <div class="catalog-title">
+            <span>Colección Destacada</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Los productos se cargarán dinámicamente -->
+        </div>
+
+        <!-- MEDIOS DE PAGO Y CONSULTA -->
+        <div class="payment-box">
+            <h4>💳 Formas de Pago Aceptadas</h4>
+            <div class="badges-list">
+                <span class="badge-item">💵 Efectivo</span>
+                <span class="badge-item">🏦 Transferencia Bancaria</span>
+                <span class="badge-item">📱 Mercado Pago (Alias / QR)</span>
+                <span class="badge-item">📦 Envíos a Convenio</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- VISTA 2: PESTAÑA DETALLE DE PRODUCTO (EMULADA) -->
+    <main id="detailView" class="view-section">
+        <button class="back-btn" onclick="showCatalog()">
+            <i class="fas fa-arrow-left"></i> Volver al Catálogo
+        </button>
+
+        <div class="product-detail-layout">
+            <!-- GALERÍA DE FOTOS -->
+            <div class="gallery-container">
+                <div class="main-image-box">
+                    <img id="detailMainImg" src="" alt="Producto">
+                </div>
+                <div class="thumbnails-row" id="detailThumbnails"></div>
+            </div>
+
+            <!-- INFORMACIÓN Y CONSULTA -->
+            <div class="detail-info">
+                <div>
+                    <div class="detail-category" id="detailCategory">Creaciones Carlo</div>
+                    <h2 class="detail-title" id="detailTitle">Cargando producto...</h2>
+                    <div class="detail-description" id="detailDescription"></div>
+                </div>
+
+                <div class="action-box">
+                    <a id="detailWaBtn" href="#" target="_blank" class="btn-whatsapp-detail">
+                        <i class="fab fa-whatsapp"></i> Consultar Disponibilidad por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/5491170275335?text=Hola!%20Vengo%20desde%20la%20p%C3%A1gina%20web" class="floating-wa" target="_blank" title="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>© 2026 Creaciones Carlo - Kids Fashion. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // DATOS DE LOS PRODUCTOS
+        const products = [
+            {
+                id: "conjunto-recreo",
+                title: "Conjunto Recreo Infantil",
+                tag: "Nuevo Ingreso",
+                description: "Hermoso conjunto súper cómodo y duradero para uso diario.\n\n• Confección propia de primera calidad.\n• Tela: Algodón 100% suave al tacto.\n• Talles disponibles: 4 al 12.\n• Excelente resistencia para lavados frecuentes.",
+                images: ["img/producto1.jpg", "img/producto1_2.jpg", "img/producto1_3.jpg"],
+                placeholder: "https://placehold.co/500x500/5b21b6/ffffff?text=Conjunto+Recreo"
+            },
+            {
+                id: "buzo-frisa",
+                title: "Buzo Frisa Kids",
+                tag: "Otoño / Invierno",
+                description: "Buzo frizado súper abrigado con excelente calce para chicos.\n\n• Tela: Frisa invisible suave.\n• Talles disponibles: 2 al 14.\n• Puños reforzados y costuras resistentes.",
+                images: ["img/producto2.jpg", "img/producto2_2.jpg"],
+                placeholder: "https://placehold.co/500x500/2563eb/ffffff?text=Buzo+Frisa"
+            },
+            {
+                id: "jogging-friza",
+                title: "Jogging Friza Urbano",
+                tag: "Súper Cómodo",
+                description: "Pantalón deportivo ideal para colegio, juego o estar en casa.\n\n• Cintura elastizada con cordón regulable.\n• Talles disponibles: 2 al 16.\n• Colores: Negro, Gris, Azul Marino y Rosa.",
+                images: ["img/producto3.jpg", "img/producto3_2.jpg"],
+                placeholder: "https://placehold.co/500x500/d97706/ffffff?text=Jogging+Friza"
+            },
+            {
+                id: "remera-estampada",
+                title: "Remera Estampada Kids",
+                tag: "Exclusivo",
+                description: "Remeras modernas con estampados coloridos que no se salen.\n\n• Tela: Spun / Algodón Premium.\n• No encoge ni destiñe.\n• Talles disponibles: 4 al 14.",
+                images: ["img/producto4.jpg", "img/producto4_2.jpg"],
+                placeholder: "https://placehold.co/500x500/10b981/ffffff?text=Remera+Estampada"
+            }
+        ];
+
+        const PHONE_NUMBER = "5491170275335";
+
+        // RENDERIZAR GRILLA DEL CATÁLOGO
+        function renderCatalog() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openProductDetail(p.id);
+
+                const firstImg = p.images[0];
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${firstImg}" alt="${p.title}" onerror="this.src='${p.placeholder}'">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-tag">${p.tag}</div>
+                            <h3 class="card-title">${p.title}</h3>
+                        </div>
+                        <div class="card-btn">
+                            <i class="fas fa-eye"></i> Ver detalles
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // MOSTRAR PESTAÑA DE DETALLE DE PRODUCTO
+        function openProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Actualizar URL con hash
+            window.location.hash = product.id;
+
+            // Cargar datos en la vista de detalle
+            document.getElementById('detailTitle').innerText = product.title;
+            document.getElementById('detailCategory').innerText = `Creaciones Carlo - ${product.tag}`;
+            document.getElementById('detailDescription').innerText = product.description;
+
+            // Link WhatsApp con mensaje directo al producto
+            const waMsg = `Hola! Me interesó el producto: ${product.title}. ¿Tienen stock disponible?`;
+            document.getElementById('detailWaBtn').href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+            // Configurar galería
+            const mainImg = document.getElementById('detailMainImg');
+            const thumbsContainer = document.getElementById('detailThumbnails');
+            thumbsContainer.innerHTML = '';
+
+            mainImg.src = product.images[0];
+            mainImg.onerror = () => { mainImg.src = product.placeholder; };
+
+            product.images.forEach((imgUrl, index) => {
+                const thumb = document.createElement('img');
+                thumb.src = imgUrl;
+                thumb.className = `thumb-img ${index === 0 ? 'active' : ''}`;
+                thumb.onerror = () => { thumb.src = product.placeholder; };
+
+                thumb.onclick = () => {
+                    mainImg.src = imgUrl;
+                    document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                };
+                thumbsContainer.appendChild(thumb);
+            });
+
+            // Cambiar vista actia
+            document.getElementById('catalogView').classList.remove('active');
+            document.getElementById('detailView').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // VOLVER AL CATÁLOGO
+        function showCatalog() {
+            window.location.hash = '';
+            document.getElementById('detailView').classList.remove('active');
+            document.getElementById('catalogView').classList.add('active');
+        }
+
+        // MANEJO DE NAVEGACIÓN POR URL / BACK BUTTON DEL NAVEGADOR
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                openProductDetail(hash);
+            } else {
+                showCatalog();
+            }
+        });
+
+        // INICIALIZACIÓN
+        window.onload = () => {
+            renderCatalog();
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                openProductDetail(hash);
+            }
+        };
+    </script>
+</body>
+</html>
